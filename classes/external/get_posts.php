@@ -46,6 +46,7 @@ class get_posts extends external_api {
             'filter' => new external_value(PARAM_ALPHA, 'Filter: all, unread, news or mine', VALUE_DEFAULT, 'all'),
             'page' => new external_value(PARAM_INT, 'Zero based page number', VALUE_DEFAULT, 0),
             'layout' => new external_value(PARAM_ALPHA, 'Layout currently displayed (list, cards or timeline)', VALUE_DEFAULT, ''),
+            'search' => new external_value(PARAM_TEXT, 'Free text search', VALUE_DEFAULT, ''),
         ]);
     }
 
@@ -56,9 +57,16 @@ class get_posts extends external_api {
      * @param string $filter
      * @param int $page
      * @param string $layout
+     * @param string $search
      * @return array
      */
-    public static function execute(int $instanceid, string $filter = 'all', int $page = 0, string $layout = ''): array {
+    public static function execute(
+        int $instanceid,
+        string $filter = 'all',
+        int $page = 0,
+        string $layout = '',
+        string $search = '',
+    ): array {
         global $PAGE;
 
         [
@@ -66,14 +74,16 @@ class get_posts extends external_api {
             'filter' => $filter,
             'page' => $page,
             'layout' => $layout,
+            'search' => $search,
         ] = self::validate_parameters(self::execute_parameters(), [
             'instanceid' => $instanceid,
             'filter' => $filter,
             'page' => $page,
             'layout' => $layout,
+            'search' => $search,
         ]);
 
-        $query = self::get_block_query($instanceid, $filter);
+        $query = self::get_block_query($instanceid, $filter, $search);
         // Keep the layout resolved when the block was rendered (it depends on the region the block is in).
         if ($layout !== '' && options::clean_layout($layout) === $layout && $layout !== options::LAYOUT_AUTO) {
             $query->get_options()->layout = $layout;

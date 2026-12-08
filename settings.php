@@ -104,4 +104,12 @@ if ($ADMIN->fulltree) {
         '',
         1
     ));
+
+    $settings->add(new admin_setting_configselect(
+        'block_mylastforummessages/refreshinterval',
+        get_string('refreshinterval', $component),
+        get_string('refreshinterval_desc', $component),
+        options::DEFAULT_REFRESH_INTERVAL,
+        options::get_refresh_interval_choices()
+    ));
 }

@@ -57,3 +57,19 @@ Feature: Mylastforummessages block displays the latest forum posts
     And I press "Apply"
     And I should see "Discussion Three"
     And I should not see "Discussion One"
+
+  @javascript
+  Scenario: Posts can be searched from the block and the chosen layout is remembered
+    When I log in as "student1"
+    And I set the field "Search" in the "My last forum messages" "block" to "Urgent"
+    Then I should see "Discussion Three" in the "My last forum messages" "block"
+    And I should not see "Discussion One" in the "My last forum messages" "block"
+    And I set the field "Search" in the "My last forum messages" "block" to "Nothing matches"
+    And I should see "No result" in the "My last forum messages" "block"
+    And I click on "Clear the search" "button" in the "My last forum messages" "block"
+    And I should see "Discussion One" in the "My last forum messages" "block"
+    And I click on "Timeline" "button" in the "My last forum messages" "block"
+    And the "aria-pressed" attribute of "Timeline" "button" should contain "true"
+    And I reload the page
+    And the "aria-pressed" attribute of "Timeline" "button" should contain "true"
+    And the "aria-pressed" attribute of "List" "button" should contain "false"

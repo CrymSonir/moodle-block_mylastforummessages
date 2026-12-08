@@ -64,6 +64,15 @@ class options {
     /** @var int Maximum number of posts per page. */
     public const MAX_LIMIT = 50;
 
+    /** Maximum length of a search. */
+    public const MAX_SEARCH_LENGTH = 100;
+
+    /** Prefix of the user preference storing the layout chosen for a block instance. */
+    public const PREF_LAYOUT = 'block_mylastforummessages_layout_';
+
+    /** Default interval between two checks for new posts, in seconds. */
+    public const DEFAULT_REFRESH_INTERVAL = 120;
+
     /** @var int Number of posts per page. */
     public int $limit = 5;
     /** @var int Maximum number of characters of the excerpt. */
@@ -97,6 +106,9 @@ class options {
     /** @var bool Display the filter tabs. */
     public bool $showtabs = true;
 
+    /** @var int Interval between two checks for new posts, in seconds (0 to disable). */
+    public int $refreshinterval = self::DEFAULT_REFRESH_INTERVAL;
+
     /**
      * Returns the admin defaults.
      *
@@ -114,6 +126,7 @@ class options {
         $options->includeown = !empty($config->includeown ?? $options->includeown);
         $options->layout = self::clean_layout($config->layout ?? self::LAYOUT_AUTO);
         $options->showtabs = !empty($config->showtabs ?? $options->showtabs);
+        $options->refreshinterval = max(0, (int) ($config->refreshinterval ?? $options->refreshinterval));
         return $options;
     }
 
@@ -175,6 +188,21 @@ class options {
     }
 
     /**
+     * Applies the layout chosen by the user for a block instance, if any.
+     *
+     * @param int $instanceid The block instance id.
+     * @param stdClass|null $user The user, defaults to the current user.
+     * @return options
+     */
+    public function apply_user_layout(int $instanceid, ?stdClass $user = null): options {
+        $layout = get_user_preferences(self::PREF_LAYOUT . $instanceid, '', $user);
+        if (in_array($layout, [self::LAYOUT_LIST, self::LAYOUT_CARDS, self::LAYOUT_TIMELINE], true)) {
+            $this->layout = $layout;
+        }
+        return $this;
+    }
+
+    /**
      * Sets the active filter.
      *
      * @param string $filter
@@ -202,6 +230,31 @@ class options {
         }
         $filters[] = self::FILTER_MINE;
         return $filters;
+    }
+
+    /**
+     * Returns the choices of the interval between two checks for new posts.
+     *
+     * @return array
+     */
+    public static function get_refresh_interval_choices(): array {
+        return [
+            0 => get_string('never'),
+            60 => get_string('numminutes', 'core', 1),
+            120 => get_string('numminutes', 'core', 2),
+            300 => get_string('numminutes', 'core', 5),
+            600 => get_string('numminutes', 'core', 10),
+        ];
+    }
+
+    /**
+     * Cleans a free text search.
+     *
+     * @param string $search
+     * @return string
+     */
+    public static function clean_search(string $search): string {
+        return \core_text::substr(trim(clean_param($search, PARAM_TEXT)), 0, self::MAX_SEARCH_LENGTH);
     }
 
     /**

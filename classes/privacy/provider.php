@@ -14,32 +14,52 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+namespace block_mylastforummessages\privacy;
+
+use block_mylastforummessages\local\options;
+use core_privacy\local\metadata\collection;
+use core_privacy\local\request\writer;
+
 /**
- * Privacy Subsystem implementation for block_mylastforummessages.
+ * Privacy Subsystem for block_mylastforummessages.
+ *
+ * The block only stores the layout chosen by the user for each block instance.
  *
  * @package    block_mylastforummessages
  * @copyright  2026 Pimenko <contact@pimenko.com>
  * @author     Sylvain Revenu - Pimenko 2026
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-namespace block_mylastforummessages\privacy;
-
-/**
- * Privacy Subsystem for block_mylastforummessages implementing null_provider.
- *
- * @copyright  2026 Pimenko <contact@pimenko.com>
- * @author     Sylvain Revenu - Pimenko 2026
- * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
-class provider implements \core_privacy\local\metadata\null_provider {
+class provider implements
+    \core_privacy\local\metadata\provider,
+    \core_privacy\local\request\user_preference_provider {
     /**
-     * Get the language string identifier with the component's language
-     * file to explain why this plugin stores no data.
+     * Describes the data stored by the plugin.
      *
-     * @return  string
+     * @param collection $collection
+     * @return collection
      */
-    public static function get_reason(): string {
-        return 'privacy:metadata';
+    public static function get_metadata(collection $collection): collection {
+        $collection->add_user_preference(options::PREF_LAYOUT, 'privacy:metadata:preference:layout');
+        return $collection;
+    }
+
+    /**
+     * Exports the user preferences of the plugin.
+     *
+     * @param int $userid
+     */
+    public static function export_user_preferences(int $userid) {
+        $preferences = get_user_preferences(null, null, $userid);
+        foreach ($preferences as $name => $value) {
+            if (str_starts_with($name, options::PREF_LAYOUT)) {
+                writer::export_user_preference(
+                    'block_mylastforummessages',
+                    $name,
+                    $value,
+                    get_string('privacy:metadata:preference:layout', 'block_mylastforummessages')
+                );
+            }
+        }
     }
 }

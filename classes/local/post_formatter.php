@@ -103,8 +103,12 @@ class post_formatter {
             'hasposts' => !empty($posts),
             'hasmore' => $hasmore,
             'page' => $page,
-            'emptytitle' => get_string('empty:' . $options->filter . ':title', 'block_mylastforummessages'),
-            'emptymessage' => get_string('empty:' . $options->filter, 'block_mylastforummessages'),
+            'emptytitle' => $options->search !== ''
+                ? get_string('empty:search:title', 'block_mylastforummessages')
+                : get_string('empty:' . $options->filter . ':title', 'block_mylastforummessages'),
+            'emptymessage' => $options->search !== ''
+                ? get_string('empty:search', 'block_mylastforummessages', $options->search)
+                : get_string('empty:' . $options->filter, 'block_mylastforummessages'),
         ];
     }
 

@@ -1,0 +1,30 @@
+{
+  "LastPosts": {
+    "eject": "risky",
+    "wrap": "safe"
+  },
+  "components/FilterTabs": {
+    "eject": "safe",
+    "wrap": "safe"
+  },
+  "components/Toolbar": {
+    "eject": "safe",
+    "wrap": "safe"
+  },
+  "components/PostList": {
+    "eject": "safe",
+    "wrap": "safe"
+  },
+  "components/PostItem": {
+    "eject": "safe",
+    "wrap": "safe"
+  },
+  "components/Placeholder": {
+    "eject": "safe",
+    "wrap": "safe"
+  },
+  "components/EmptyState": {
+    "eject": "safe",
+    "wrap": "safe"
+  }
+}

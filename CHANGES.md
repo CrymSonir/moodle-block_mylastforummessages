@@ -2,7 +2,7 @@
 
 All notable changes to the `block_mylastforummessages` plugin are documented in this file.
 
-## 2.0.0 (2026120801) - 2026-12-08
+## 2.0.0 (2026120802) - 2026-12-08
 
 Complete rewrite of the block. Requires Moodle 5.0 or later.
 
@@ -18,7 +18,16 @@ Complete rewrite of the block. Requires Moodle 5.0 or later.
 - Web services `block_mylastforummessages_get_posts` and `block_mylastforummessages_mark_all_read`.
 - The block can be added to course pages and the site home page.
 - Loading skeleton, empty states, keyboard accessible tabs and dark mode compatible styles.
-- PHPUnit and Behat tests.
+- React front-end on Moodle 5.3+ (`js/esm`), with automatic fallback to the Mustache/AMD rendering
+  on Moodle 5.0-5.2. Components can be overridden by themes (`swizzle.json`).
+- Search field in the block (debounced) and layout switcher (list, cards, timeline) remembered
+  per block instance in a user preference.
+- Detection of new posts: the block checks for new posts periodically (paused when the browser tab
+  is hidden) and offers a "N new posts" button instead of moving the content.
+- New site setting "Refresh interval" (disabled, 1, 2, 5 or 10 minutes).
+- `search` parameter for the `block_mylastforummessages_get_posts` web service.
+- Privacy provider exporting the layout user preferences.
+- PHPUnit, Behat and Jest tests.
 
 ### Changed
 - Posts are fetched with a single SQL query restricted to the forums the user can access.

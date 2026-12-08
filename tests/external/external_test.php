@@ -22,6 +22,7 @@ defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 require_once($CFG->dirroot . '/webservice/tests/helpers.php');
+require_once($CFG->dirroot . '/user/externallib.php');
 
 /**
  * Tests of the web services.
@@ -93,6 +94,59 @@ final class external_test extends \externallib_advanced_testcase {
 
         $result = external_api::clean_returnvalue(mark_all_read::execute_returns(), mark_all_read::execute($instanceid));
         $this->assertSame(['count' => 3, 'unreadcount' => 0], $result);
+    }
+
+    public function test_get_posts_search(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $student = $generator->create_and_enrol($course, 'student');
+        $forum = $generator->create_module('forum', ['course' => $course->id]);
+        $forumgenerator = $generator->get_plugin_generator('mod_forum');
+        $forumgenerator->create_discussion(['course' => $course->id, 'forum' => $forum->id, 'userid' => $student->id,
+            'name' => 'Exam dates', 'message' => 'Planning']);
+        $forumgenerator->create_discussion(['course' => $course->id, 'forum' => $forum->id, 'userid' => $student->id,
+            'name' => 'Holidays', 'message' => 'Planning']);
+        $instanceid = $this->add_dashboard_block($student);
+        $this->setUser($student);
+
+        $result = external_api::clean_returnvalue(
+            get_posts::execute_returns(),
+            get_posts::execute($instanceid, 'all', 0, '', '  exam ')
+        );
+        $this->assertSame(['Exam dates'], array_column($result['posts'], 'subject'));
+
+        $result = external_api::clean_returnvalue(
+            get_posts::execute_returns(),
+            get_posts::execute($instanceid, 'all', 0, '', 'nothing')
+        );
+        $this->assertSame([], $result['posts']);
+        $this->assertSame(get_string('empty:search:title', 'block_mylastforummessages'), $result['emptytitle']);
+        $this->assertSame(get_string('empty:search', 'block_mylastforummessages', 'nothing'), $result['emptymessage']);
+    }
+
+    public function test_layout_preference(): void {
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user();
+        $instanceid = $this->add_dashboard_block($user);
+        $this->setUser($user);
+
+        $name = \block_mylastforummessages\local\options::PREF_LAYOUT . $instanceid;
+        $result = \core_user_external::set_user_preferences([['name' => $name, 'value' => 'timeline', 'userid' => 0]]);
+        $this->assertEmpty($result['warnings']);
+        $options = (new \block_mylastforummessages\local\options())->apply_user_layout($instanceid);
+        $this->assertSame('timeline', $options->layout);
+
+        // Invalid values are discarded and the block falls back to the configured layout.
+        \core_user_external::set_user_preferences([['name' => $name, 'value' => 'invalid', 'userid' => 0]]);
+        $this->assertSame('', get_user_preferences($name));
+        $options = (new \block_mylastforummessages\local\options())->apply_user_layout($instanceid);
+        $this->assertSame(\block_mylastforummessages\local\options::LAYOUT_LIST, $options->layout);
+
+        // Another user cannot change this preference.
+        $other = $this->getDataGenerator()->create_user();
+        $result = \core_user_external::set_user_preferences([['name' => $name, 'value' => 'list', 'userid' => $other->id]]);
+        $this->assertSame('nopermission', $result['warnings'][0]['warningcode']);
     }
 
     public function test_dashboard_block_of_another_user_is_refused(): void {

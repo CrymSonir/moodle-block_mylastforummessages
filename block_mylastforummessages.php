@@ -100,11 +100,21 @@ class block_mylastforummessages extends block_base {
         }
 
         $options = options::from_block_config($this->config, $this->context->get_parent_context(), $this->instance->region);
+        $options->apply_user_layout($this->instance->id);
         $renderable = new main($this->instance->id, new post_query($USER, $options));
-        $this->content->text = $this->page->get_renderer('core')->render_from_template(
-            'block_mylastforummessages/main',
-            $renderable->export_for_template($this->page->get_renderer('core'))
-        );
+
+        if (method_exists(\core\output\html_writer::class, 'react_component')) {
+            // Moodle 5.3+: React component, mounted by core/react_autoinit.
+            $this->content->text = \core\output\html_writer::react_component(
+                main::REACT_COMPONENT,
+                $renderable->export_for_react()
+            );
+        } else {
+            $this->content->text = $this->page->get_renderer('core')->render_from_template(
+                'block_mylastforummessages/main',
+                $renderable->export_for_template($this->page->get_renderer('core'))
+            );
+        }
 
         return $this->content;
     }

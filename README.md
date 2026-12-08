@@ -19,6 +19,9 @@ The main objectives of this plugin are to:
 - Three layouts: compact list, cards and timeline, plus an automatic mode depending on the block region.
 - Filter tabs: All, Unread, Announcements and My discussions, with an unread counter.
 - "Show more" and "Mark all as read" actions without page reload.
+- Search field and layout switcher in the block; the chosen layout is remembered for each user.
+- Periodic detection of new posts, with a "N new posts" button (configurable refresh interval).
+- React interface on Moodle 5.3 and later, with an automatic fallback to the classic rendering on Moodle 5.0 to 5.2.
 - "View all messages" page with filters, search and paging.
 - Respects forum access rules: visibility, group mode, timed discussions, private replies and Q&A forums.
 - Works on the dashboard, course pages and the site home page, with dark mode support.
@@ -31,6 +34,7 @@ The plugin can be configured at both site and block instance levels:
    - Layout, number of posts, excerpt length and lines
    - Forum type, period, replies and own posts
    - Filter tabs display
+   - Refresh interval for the new posts detection
 
 2. Block instance configuration:
    - Title and layout
@@ -53,6 +57,17 @@ Then, visit the admin notifications page to complete the installation.
 ## Compatibility
 
 This plugin requires Moodle 5.0 or later (version 2.0.0). Use version 1.1.0 for older Moodle versions. It is regularly tested and updated to ensure compatibility with the latest versions of Moodle.
+
+## Development
+
+The React sources are in `js/esm/src` (TypeScript). From the Moodle root:
+
+- Build: `npx grunt esm` (generates `js/esm/build`, which must be committed).
+- Unit tests: `npx jest public/blocks/mylastforummessages`.
+- Lint: `npx eslint public/blocks/mylastforummessages/js/esm/src`.
+
+The AMD modules (`amd/src`) and Mustache templates are still used by the "View all messages" page
+and by the block on Moodle versions without React support.
 
 ## Maintenance Responsibility
 

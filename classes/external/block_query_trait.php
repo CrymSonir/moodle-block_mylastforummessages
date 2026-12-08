@@ -36,9 +36,10 @@ trait block_query_trait {
      *
      * @param int $instanceid
      * @param string $filter
+     * @param string $search Free text search.
      * @return post_query
      */
-    protected static function get_block_query(int $instanceid, string $filter): post_query {
+    protected static function get_block_query(int $instanceid, string $filter, string $search = ''): post_query {
         global $DB, $USER;
 
         $record = $DB->get_record('block_instances', ['id' => $instanceid, 'blockname' => 'mylastforummessages'], '*', MUST_EXIST);
@@ -55,6 +56,7 @@ trait block_query_trait {
         $block = block_instance('mylastforummessages', $record);
         $options = options::from_block_config($block->config ?: null, $parentcontext, $record->defaultregion);
         $options->set_filter($filter);
+        $options->search = options::clean_search($search);
 
         return new post_query($USER, $options);
     }

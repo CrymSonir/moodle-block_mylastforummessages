@@ -70,7 +70,7 @@ $options->excerptlines = max(2, $options->excerptlines);
 $options->showtabs = false;
 $options->layout = $layout === options::LAYOUT_CARDS ? options::LAYOUT_CARDS : options::LAYOUT_LIST;
 $options->set_filter($filter);
-$options->search = core_text::substr(trim($search), 0, 100);
+$options->search = options::clean_search($search);
 if ($period !== null && array_key_exists($period, options::get_period_choices())) {
     $options->period = $period;
 }

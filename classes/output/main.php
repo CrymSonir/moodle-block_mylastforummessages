@@ -51,6 +51,63 @@ class main implements renderable, templatable {
     }
 
     /**
+     * Name of the React component rendering the block (Moodle 5.3+).
+     */
+    public const REACT_COMPONENT = '@moodle/lms/block_mylastforummessages/LastPosts';
+
+    /**
+     * Exports the props of the React component.
+     *
+     * @return array
+     */
+    public function export_for_react(): array {
+        global $PAGE;
+
+        $options = $this->query->get_options();
+        $cantrack = $this->query->can_track();
+        $component = 'block_mylastforummessages';
+
+        $filters = [];
+        if ($options->showtabs) {
+            foreach ($options->get_available_filters($cantrack) as $filter) {
+                $filters[] = ['filter' => $filter, 'label' => get_string('filter:' . $filter, $component)];
+            }
+        }
+        $layouts = [];
+        foreach ([options::LAYOUT_LIST, options::LAYOUT_CARDS, options::LAYOUT_TIMELINE] as $layout) {
+            $layouts[] = ['layout' => $layout, 'label' => get_string('layout:' . $layout, $component)];
+        }
+
+        $strings = [];
+        foreach (
+            ['announcement', 'changelayout', 'clearsearch', 'filters', 'loaderror', 'loadmore', 'markallread',
+                'markedasread', 'newposts', 'newpostsone', 'replies', 'searchplaceholder', 'timeline:posted',
+                'timeline:replied', 'unread', 'viewall'] as $key
+        ) {
+            $strings[$key] = get_string($key, $component);
+        }
+        $strings['loading'] = get_string('loading');
+        $strings['retry'] = get_string('retry');
+        $strings['search'] = get_string('search');
+
+        $viewall = new url('/blocks/mylastforummessages/index.php', ['instanceid' => $this->instanceid]);
+
+        return [
+            'instanceid' => $this->instanceid,
+            'filter' => $options->filter,
+            'layout' => $options->layout,
+            'filters' => count($filters) > 1 ? $filters : [],
+            'layouts' => $layouts,
+            'cantrack' => $cantrack,
+            'unreadcount' => $cantrack ? $this->query->count_unread() : 0,
+            'initial' => (new post_formatter($this->query, $PAGE))->export_page(0),
+            'refreshinterval' => $options->refreshinterval,
+            'viewallurl' => $viewall->out(false),
+            'strings' => $strings,
+        ];
+    }
+
+    /**
      * Exports the data for the main template.
      *
      * @param renderer_base $output
