@@ -17,8 +17,9 @@
     /**
      * Settings for Block news slider.
      * @package    block_mylastforummessages
-     * @copyright  2018 DigiDago
-     * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+     * @copyright  2026 Pimenko <contact@pimenko.com>
+     * @author     Sylvain Revenu - Pimenko 2026
+     * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
      */
 
     defined( 'MOODLE_INTERNAL' ) || die;

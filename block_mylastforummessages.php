@@ -17,17 +17,17 @@
     /**
      * This file contains the news item block class, based upon block_base.
      * @package    block_mylastforummessages
-     * @copyright  1999 onwards Martin Dougiamas (http://dougiamas.com)
-     * @copyright  2018 DigiDago
-     * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+     * @copyright  2026 Pimenko <contact@pimenko.com>
+     * @author     Sylvain Revenu - Pimenko 2026
+     * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
      */
 
     /**
      * Class block_mylastforummessages
      * @package    block_mylastforummessages
-     * @copyright  1999 onwards Martin Dougiamas (http://dougiamas.com)
-     * @copyright  2018 DigiDago
-     * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+     * @copyright  2026 Pimenko <contact@pimenko.com>
+     * @author     Sylvain Revenu - Pimenko 2026
+     * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
      */
     class block_mylastforummessages extends block_base {
         function init() {

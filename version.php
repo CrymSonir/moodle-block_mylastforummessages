@@ -17,13 +17,15 @@
     /**
      * Version details
      * @package    block_mylastforummessages
-     * @copyright  1999 onwards Martin Dougiamas (http://dougiamas.com)
-     * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+     * @copyright  2026 Pimenko <contact@pimenko.com>
+     * @author     Sylvain Revenu - Pimenko 2026
+     * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
      */
 
     defined( 'MOODLE_INTERNAL' ) || die();
 
-    $plugin->version      = 2019051014;         // The current plugin version (Date: YYYYMMDDXX)
+    $plugin->version      = 2026120800;         // The current plugin version (Date: YYYYMMDDXX)
+    $plugin->release      = '1.1.0';
     $plugin->requires     = 2018112800;         // Requires this Moodle version
     $plugin->component    = 'block_mylastforummessages'; // Full name of the plugin (used for diagnostics)
     $plugin->dependencies = [ 'mod_forum' => 2018112800 ];

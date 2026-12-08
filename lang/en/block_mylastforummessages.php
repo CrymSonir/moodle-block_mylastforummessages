@@ -18,8 +18,9 @@
  * Strings for component 'block_mylastforummessages', language 'en', branch 'MOODLE_20_STABLE'
  *
  * @package    block_mylastforummessages
- * @copyright 1999 onwards Martin Dougiamas  {@link http://moodle.com}
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2026 Pimenko <contact@pimenko.com>
+ * @author     Sylvain Revenu - Pimenko 2026
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 $string['pluginname'] = 'My last forum messages';

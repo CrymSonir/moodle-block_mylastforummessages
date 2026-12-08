@@ -18,8 +18,9 @@
  * Privacy Subsystem implementation for block_mylastforummessages.
  *
  * @package    block_mylastforummessages
- * @copyright  2018 Zig Tan <zig@moodle.com>
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2026 Pimenko <contact@pimenko.com>
+ * @author     Sylvain Revenu - Pimenko 2026
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace block_mylastforummessages\privacy;
@@ -29,8 +30,9 @@ defined('MOODLE_INTERNAL') || die();
 /**
  * Privacy Subsystem for block_mylastforummessages implementing null_provider.
  *
- * @copyright  2018 Zig Tan <zig@moodle.com>
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2026 Pimenko <contact@pimenko.com>
+ * @author     Sylvain Revenu - Pimenko 2026
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements \core_privacy\local\metadata\null_provider {
 

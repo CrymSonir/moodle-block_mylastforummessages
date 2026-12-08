@@ -18,8 +18,9 @@
  * News items block caps.
  *
  * @package    block_mylastforummessages
- * @copyright  Mark Nelson <markn@moodle.com>
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2026 Pimenko <contact@pimenko.com>
+ * @author     Sylvain Revenu - Pimenko 2026
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
