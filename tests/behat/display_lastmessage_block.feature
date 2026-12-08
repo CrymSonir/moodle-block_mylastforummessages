@@ -1,44 +1,59 @@
 @block @block_mylastforummessages
-Feature: Mylastforummessages block displays the course latest messages
+Feature: Mylastforummessages block displays the latest forum posts
   In order to be aware of the course announcements and last messages
   As a user
-  I need to see the mylastforummessages block on my dashboard
+  I need to see the latest forum posts of my courses on my dashboard
 
-  @javascript
-  Scenario: Latest course message are displayed
+  Background:
     Given the following "users" exist:
       | username | firstname | lastname | email                |
       | student1 | Student   | 1        | student1@example.com |
-    And I log in as "admin"
-    And I create a course with:
-      | Course full name        | Course test |
-      | Course short name       | CTest       |
-      | Number of announcements | 3           |
-    And I enrol "Student 1" user as "Student"
-    And I am on "Course test" course homepage with editing mode on
-    And I add a "Forum" to section "1" and I fill the form with:
-      | Forum name  | Course blog forum                               |
-      | Description | Single discussion forum description             |
-      | Forum type  | Standard forum displayed in a blog-like format  |
-    And I add a new topic to "Course blog forum" forum with:
-      | Subject | Discussion One |
-      | Message | Not important |
-    And I add a new topic to "Course blog forum" forum with:
-      | Subject | Discussion Two |
-      | Message | Not important |
-    And I add a new topic to "Course blog forum" forum with:
-      | Subject | Discussion Three |
-      | Message | Not important |
-    And I navigate to "Appearance > Default Dashboard page" in site administration
-    And I add the "My last forum messages" block
-    And I press "Blocks editing off"
-    And I press "Reset Dashboard for all users"
-    And I should see "All Dashboard pages have been reset to default."
-    And I log out
-    And I log in as "student1"
-    And I follow "Dashboard" in the user menu
-    And I should see "My last forum messages"
+      | teacher1 | Teacher   | 1        | teacher1@example.com |
+    And the following "courses" exist:
+      | fullname    | shortname |
+      | Course test | CTest     |
+      | Other       | OTHER     |
+    And the following "course enrolments" exist:
+      | user     | course | role           |
+      | student1 | CTest  | student        |
+      | teacher1 | CTest  | editingteacher |
+      | teacher1 | OTHER  | editingteacher |
+    And the following "activities" exist:
+      | activity | name              | course | idnumber | type    |
+      | forum    | Announcements     | CTest  | news     | news    |
+      | forum    | Course blog forum | CTest  | blog     | blog    |
+      | forum    | Other forum       | OTHER  | other    | general |
+    And the following "mod_forum > discussions" exist:
+      | user     | forum | name             | message       |
+      | teacher1 | blog  | Discussion One   | Not important |
+      | teacher1 | blog  | Discussion Two   | Not important |
+      | teacher1 | news  | Discussion Three | Urgent news   |
+      | teacher1 | other | Hidden topic     | Not visible   |
+    And the following "blocks" exist:
+      | blockname           | contextlevel | reference | pagetypepattern | defaultregion |
+      | mylastforummessages | User         | student1  | my-index        | content       |
+
+  @javascript
+  Scenario: Latest posts of my courses are displayed and can be filtered
+    When I log in as "student1"
     Then I should see "Discussion One" in the "My last forum messages" "block"
     And I should see "Discussion Two" in the "My last forum messages" "block"
     And I should see "Discussion Three" in the "My last forum messages" "block"
-    Then I log out
+    And I should not see "Hidden topic" in the "My last forum messages" "block"
+    And I click on "Announcements" "button" in the "My last forum messages" "block"
+    And I should see "Discussion Three" in the "My last forum messages" "block"
+    And I should not see "Discussion One" in the "My last forum messages" "block"
+    And I click on "All" "button" in the "My last forum messages" "block"
+    And I should see "Discussion One" in the "My last forum messages" "block"
+
+  @javascript
+  Scenario: The view all page lists and searches the posts
+    When I log in as "student1"
+    And I click on "View all messages" "link" in the "My last forum messages" "block"
+    Then I should see "Latest forum posts"
+    And I should see "Discussion One"
+    And I should see "Discussion Three"
+    And I set the field "Search" to "Urgent"
+    And I press "Apply"
+    And I should see "Discussion Three"
+    And I should not see "Discussion One"

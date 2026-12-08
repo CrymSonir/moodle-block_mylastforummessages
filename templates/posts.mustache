@@ -1,0 +1,71 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_mylastforummessages/posts
+
+    A page of posts rendered with the selected layout.
+
+    Context variables required for this template:
+    * layout - Layout (list, cards or timeline)
+    * islist, iscards, istimeline - Layout flags
+    * showavatar, showcourse, showforum, showreplycount, showexcerpt - Display flags
+    * excerptlines - Number of excerpt lines
+    * posts - Posts
+    * hasposts - Whether there are posts
+    * hasmore - Whether more posts can be loaded
+    * emptytitle, emptymessage - Empty state texts
+
+    Example context (json):
+    {
+        "layout": "list",
+        "islist": true,
+        "showavatar": true,
+        "showcourse": true,
+        "showforum": true,
+        "showreplycount": true,
+        "showexcerpt": true,
+        "excerptlines": 2,
+        "hasposts": true,
+        "hasmore": true,
+        "posts": [{
+            "id": 12, "discussionid": 3, "subject": "Report du TP n°3", "excerpt": "Bonjour à tous...",
+            "url": "#", "authorname": "Marie Durand", "authorurl": "#",
+            "authorpictureurl": "https://example.com/pix/u/f2.png", "timeiso": "2026-12-08T10:42:00+01:00",
+            "timefull": "8 December 2026, 10:42", "timerelative": "25 min ago", "groupkey": "today",
+            "grouplabel": "Today", "showgroupheader": true, "coursename": "MATHS-L1",
+            "coursefullname": "Mathématiques L1", "courseurl": "#", "coursecolour": 1, "forumname": "Announcements",
+            "forumurl": "#", "isnews": true, "isreply": false, "unread": true, "replycount": 0
+        }]
+    }
+}}
+{{#hasposts}}
+<ul class="mlfm-items mlfm-layout-{{layout}}" data-region="items" style="--mlfm-lines: {{excerptlines}};">
+    {{#posts}}
+        {{#islist}}{{> block_mylastforummessages/item_list }}{{/islist}}
+        {{#iscards}}{{> block_mylastforummessages/item_card }}{{/iscards}}
+        {{#istimeline}}{{> block_mylastforummessages/item_timeline }}{{/istimeline}}
+    {{/posts}}
+</ul>
+<div class="mlfm-more" data-region="loadmore"{{^hasmore}} hidden{{/hasmore}}>
+    <button type="button" class="btn btn-secondary btn-sm" data-action="loadmore">
+        {{#str}}loadmore, block_mylastforummessages{{/str}}
+    </button>
+</div>
+{{/hasposts}}
+{{^hasposts}}
+    {{> block_mylastforummessages/empty }}
+{{/hasposts}}

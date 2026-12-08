@@ -1,0 +1,40 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_mylastforummessages/placeholder
+
+    Loading placeholder displayed while posts are fetched.
+
+    Context variables required for this template:
+    * rows - One entry per skeleton row
+
+    Example context (json):
+    {"rows": [1, 2, 3]}
+}}
+<div class="mlfm-placeholder" data-region="placeholder">
+    <span class="visually-hidden">{{#str}}loading, core{{/str}}</span>
+    {{#rows}}
+    <div class="mlfm-skeleton" aria-hidden="true">
+        <div class="mlfm-sk mlfm-sk-avatar"></div>
+        <div class="mlfm-sk-lines">
+            <div class="mlfm-sk" style="width: 35%;"></div>
+            <div class="mlfm-sk" style="width: 85%;"></div>
+            <div class="mlfm-sk" style="width: 65%;"></div>
+        </div>
+    </div>
+    {{/rows}}
+</div>

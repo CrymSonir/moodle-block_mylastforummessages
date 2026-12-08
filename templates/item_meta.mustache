@@ -1,0 +1,38 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_mylastforummessages/item_meta
+
+    Badges displayed above a post: announcement, course and forum.
+
+    Example context (json):
+    {
+        "isnews": true, "showcourse": true, "coursename": "MATHS-L1", "coursefullname": "Mathématiques L1",
+        "courseurl": "#", "showforum": true, "forumname": "Announcements", "forumurl": "#"
+    }
+}}
+<div class="mlfm-meta-top">
+    {{#isnews}}
+    <span class="mlfm-badge mlfm-badge-news">{{#pix}}i/news, core{{/pix}}{{#str}}announcement, block_mylastforummessages{{/str}}</span>
+    {{/isnews}}
+    {{#showcourse}}
+    <a class="mlfm-badge mlfm-badge-course" href="{{courseurl}}" title="{{coursefullname}}">{{coursename}}</a>
+    {{/showcourse}}
+    {{#showforum}}
+    <a class="mlfm-forum" href="{{forumurl}}">{{forumname}}</a>
+    {{/showforum}}
+</div>

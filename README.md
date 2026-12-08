@@ -15,26 +15,28 @@ The main objectives of this plugin are to:
 
 ## Features Added to Moodle
 
-- Displays a customizable list of the user's most recent forum posts.
-- Allows users to quickly navigate to their recent forum discussions.
-- Configurable options for the number of messages to display.
-- Ability to filter messages by course or show messages from all enrolled courses.
+- Displays the latest forum posts of the user's courses (or of the current course).
+- Three layouts: compact list, cards and timeline, plus an automatic mode depending on the block region.
+- Filter tabs: All, Unread, Announcements and My discussions, with an unread counter.
+- "Show more" and "Mark all as read" actions without page reload.
+- "View all messages" page with filters, search and paging.
+- Respects forum access rules: visibility, group mode, timed discussions, private replies and Q&A forums.
+- Works on the dashboard, course pages and the site home page, with dark mode support.
 
 ## Configuration and Settings
 
 The plugin can be configured at both site and block instance levels:
 
-1. Site-level Configuration:
-   - Enable/disable the plugin
-   - Set default number of messages to display
-   - Configure global display preferences
+1. Site-level defaults (Site administration > Plugins > Blocks > My last forum messages):
+   - Layout, number of posts, excerpt length and lines
+   - Forum type, period, replies and own posts
+   - Filter tabs display
 
-2. Block Instance Configuration:
-   - Number of messages to show
-   - Display options (e.g., show course name, date, message excerpt)
-   - Course filtering options
-
-To access the settings, go to Site Administration > Plugins > Blocks > My Last Forum Messages.
+2. Block instance configuration:
+   - Title and layout
+   - Number of posts and excerpt lines
+   - Displayed metadata: avatar, course, forum, reply count, filter tabs
+   - Forum type, course scope (on course pages), period, replies and own posts
 
 ## Installation
 
@@ -50,7 +52,7 @@ Then, visit the admin notifications page to complete the installation.
 
 ## Compatibility
 
-This plugin is compatible with Moodle 3.9 and later versions. It is regularly tested and updated to ensure compatibility with the latest versions of Moodle.
+This plugin requires Moodle 5.0 or later (version 2.0.0). Use version 1.1.0 for older Moodle versions. It is regularly tested and updated to ensure compatibility with the latest versions of Moodle.
 
 ## Maintenance Responsibility
 

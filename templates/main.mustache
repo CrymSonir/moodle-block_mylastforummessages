@@ -1,0 +1,90 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_mylastforummessages/main
+
+    Main content of the block: filter tabs, posts and footer.
+
+    Context variables required for this template:
+    * uniqid - Unique id of the block content
+    * instanceid - Block instance id
+    * filter - Active filter
+    * layout - Layout (list, cards or timeline)
+    * tabs - Filter tabs
+    * hastabs - Whether tabs are displayed
+    * list - Context of the block_mylastforummessages/posts template
+    * cantrack - Whether the user tracks read posts
+    * unreadcount - Number of unread posts
+    * hasunread - Whether there are unread posts
+    * viewallurl - URL of the page listing every post
+
+    Example context (json):
+    {
+        "uniqid": "mlfm1",
+        "instanceid": 4,
+        "filter": "all",
+        "layout": "list",
+        "tabs": [
+            {"filter": "all", "label": "All", "active": true},
+            {"filter": "unread", "label": "Unread", "isunread": true, "unreadcount": 2, "hasunread": true}
+        ],
+        "hastabs": true,
+        "list": {"layout": "list", "islist": true, "hasposts": false, "emptytitle": "You are up to date!",
+                 "emptymessage": "No new message in your courses."},
+        "cantrack": true,
+        "unreadcount": 2,
+        "hasunread": true,
+        "viewallurl": "https://example.com/blocks/mylastforummessages/index.php"
+    }
+}}
+<div id="{{uniqid}}" class="block-mylastforummessages" data-region="mylastforummessages"
+     data-instanceid="{{instanceid}}" data-filter="{{filter}}" data-layout="{{layout}}" data-page="0">
+    {{#hastabs}}
+    <ul class="nav nav-tabs mlfm-tabs" role="tablist">
+        {{#tabs}}
+        <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link{{#active}} active{{/active}}" role="tab"
+                    aria-selected="{{#active}}true{{/active}}{{^active}}false{{/active}}"
+                    aria-controls="{{uniqid}}-panel" data-action="filter" data-filter="{{filter}}">
+                {{label}}
+                {{#isunread}}
+                <span class="badge rounded-pill bg-primary mlfm-count" data-region="unreadcount"{{^hasunread}} hidden{{/hasunread}}>{{unreadcount}}</span>
+                {{/isunread}}
+            </button>
+        </li>
+        {{/tabs}}
+    </ul>
+    {{/hastabs}}
+    <div id="{{uniqid}}-panel" class="mlfm-panel" {{#hastabs}}role="tabpanel"{{/hastabs}} data-region="posts" aria-live="polite" aria-busy="false">
+        {{#list}}
+            {{> block_mylastforummessages/posts }}
+        {{/list}}
+    </div>
+    <div class="mlfm-footer">
+        <a href="{{viewallurl}}">{{#str}}viewall, block_mylastforummessages{{/str}}</a>
+        {{#cantrack}}
+        <button type="button" class="btn btn-link btn-sm p-0" data-action="markallread"{{^hasunread}} hidden{{/hasunread}}>
+            {{#str}}markallread, block_mylastforummessages{{/str}}
+        </button>
+        {{/cantrack}}
+    </div>
+</div>
+{{#js}}
+require(['block_mylastforummessages/main'], function(Main) {
+    Main.init('{{uniqid}}');
+});
+{{/js}}

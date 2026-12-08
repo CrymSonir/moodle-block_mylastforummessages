@@ -1,0 +1,47 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_mylastforummessages/item_timeline
+
+    A post in the timeline layout.
+
+    Example context (json):
+    {
+        "id": 12, "subject": "Report du TP n°3", "discussionname": "Report du TP n°3", "url": "#",
+        "authorname": "Marie Durand", "authorurl": "#", "timeiso": "2026-12-08T10:42:00+01:00",
+        "timefull": "8 December 2026, 10:42", "timerelative": "25 min ago", "groupkey": "today",
+        "grouplabel": "Today", "showgroupheader": true, "coursename": "MATHS-L1", "courseurl": "#",
+        "forumname": "Announcements", "forumurl": "#", "isreply": false, "unread": true,
+        "showcourse": true, "showforum": true
+    }
+}}
+<li class="mlfm-item mlfm-tl-item{{#isreply}} mlfm-tl-reply{{/isreply}}{{#unread}} mlfm-unread{{/unread}}" data-region="post" data-postid="{{id}}" data-group="{{groupkey}}">
+    {{#showgroupheader}}
+    <div class="mlfm-tl-group" data-region="groupheader">{{grouplabel}}</div>
+    {{/showgroupheader}}
+    <div class="mlfm-tl-line1">
+        <a href="{{authorurl}}" class="mlfm-tl-author">{{authorname}}</a>
+        {{#isreply}}{{#str}}timeline:replied, block_mylastforummessages{{/str}}{{/isreply}}
+        {{^isreply}}{{#str}}timeline:posted, block_mylastforummessages{{/str}}{{/isreply}}
+        <a class="mlfm-subject" href="{{url}}">{{#unread}}<span class="visually-hidden">{{#str}}unread, block_mylastforummessages{{/str}} </span>{{/unread}}{{discussionname}}</a>
+    </div>
+    <div class="mlfm-tl-line2">
+        {{#showcourse}}<a href="{{courseurl}}">{{coursename}}</a> <span aria-hidden="true">·</span>{{/showcourse}}
+        {{#showforum}}<a href="{{forumurl}}">{{forumname}}</a> <span aria-hidden="true">·</span>{{/showforum}}
+        <time datetime="{{timeiso}}" title="{{timefull}}">{{timerelative}}</time>
+    </div>
+</li>

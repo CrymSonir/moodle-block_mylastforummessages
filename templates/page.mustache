@@ -1,0 +1,90 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_mylastforummessages/page
+
+    Page listing every recent forum post, with filters, search and paging.
+
+    Context variables required for this template:
+    * actionurl - URL of the filter form
+    * instanceid - Block instance the user comes from
+    * courses, filters, periods, layouts - Select options (value, label, selected)
+    * search - Search text
+    * list - Context of the block_mylastforummessages/posts template
+    * previousurl, nexturl - Paging URLs
+    * haspaging - Whether paging links are displayed
+
+    Example context (json):
+    {
+        "actionurl": "https://example.com/blocks/mylastforummessages/index.php",
+        "instanceid": 4,
+        "courses": [{"value": 0, "label": "All courses", "selected": true}],
+        "filters": [{"value": "all", "label": "All", "selected": true}],
+        "periods": [{"value": 0, "label": "Unlimited", "selected": true}],
+        "layouts": [{"value": "list", "label": "List", "selected": true}],
+        "search": "",
+        "list": {"layout": "list", "islist": true, "hasposts": false, "emptytitle": "Nothing here",
+                 "emptymessage": "No message matches your filters."},
+        "haspaging": false
+    }
+}}
+<div class="block-mylastforummessages mlfm-page">
+    <form method="get" action="{{actionurl}}" class="mlfm-filters" role="search">
+        {{#instanceid}}<input type="hidden" name="instanceid" value="{{instanceid}}">{{/instanceid}}
+        <div>
+            <label for="mlfm-courseid" class="form-label small mb-1">{{#str}}course, core{{/str}}</label>
+            <select id="mlfm-courseid" name="courseid" class="form-select form-select-sm">
+                {{#courses}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/courses}}
+            </select>
+        </div>
+        <div>
+            <label for="mlfm-filter" class="form-label small mb-1">{{#str}}show, core{{/str}}</label>
+            <select id="mlfm-filter" name="filter" class="form-select form-select-sm">
+                {{#filters}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/filters}}
+            </select>
+        </div>
+        <div>
+            <label for="mlfm-period" class="form-label small mb-1">{{#str}}period, block_mylastforummessages{{/str}}</label>
+            <select id="mlfm-period" name="period" class="form-select form-select-sm">
+                {{#periods}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/periods}}
+            </select>
+        </div>
+        <div>
+            <label for="mlfm-layout" class="form-label small mb-1">{{#str}}config:layout, block_mylastforummessages{{/str}}</label>
+            <select id="mlfm-layout" name="layout" class="form-select form-select-sm">
+                {{#layouts}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/layouts}}
+            </select>
+        </div>
+        <div class="flex-grow-1">
+            <label for="mlfm-search" class="form-label small mb-1">{{#str}}search, core{{/str}}</label>
+            <input type="search" id="mlfm-search" name="search" value="{{search}}" class="form-control form-control-sm"
+                   placeholder="{{#str}}searchplaceholder, block_mylastforummessages{{/str}}">
+        </div>
+        <div>
+            <button type="submit" class="btn btn-primary btn-sm">{{#str}}apply, block_mylastforummessages{{/str}}</button>
+        </div>
+    </form>
+    {{#list}}
+        {{> block_mylastforummessages/posts }}
+    {{/list}}
+    {{#haspaging}}
+    <nav class="d-flex justify-content-between mt-3" aria-label="{{#str}}page, core{{/str}}">
+        <span>{{#previousurl}}<a class="btn btn-secondary btn-sm" href="{{previousurl}}">{{#str}}previous, core{{/str}}</a>{{/previousurl}}</span>
+        <span>{{#nexturl}}<a class="btn btn-secondary btn-sm" href="{{nexturl}}">{{#str}}next, core{{/str}}</a>{{/nexturl}}</span>
+    </nav>
+    {{/haspaging}}
+</div>
